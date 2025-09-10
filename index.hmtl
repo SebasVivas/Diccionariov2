@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diccionario de Términos de Negocio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .flip-card { background-color: transparent; perspective: 1000px; }
+        .flip-card-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.6s; transform-style: preserve-3d; }
+        .flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
+        .flip-card-front, .flip-card-back {
+            position: absolute; width: 100%; height: 100%;
+            -webkit-backface-visibility: hidden; backface-visibility: hidden;
+            border-radius: 12px; display: flex; align-items: center; justify-content: center;
+            padding: 24px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        .flip-card-front { background-color: white; border: 2px solid #1E41FF; }
+        .flip-card-back { background-color: #1E41FF; color: white; transform: rotateY(180deg); }
+        .flip-card:hover { transform: translateY(-2px); transition: transform 0.2s ease; }
+        .active-btn { background-color: #1E41FF; color: white; }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen py-8">
+    <div class="container mx-auto px-4">
+        <header class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-gray-800 mb-4">Diccionario de Términos de Negocio</h1>
+            <p class="text-lg text-gray-600 mb-6">Haz clic en cualquier tarjeta para ver su definición</p>
+            <div class="flex justify-center gap-4 mb-8">
+                <button id="btnOperaciones" class="px-5 py-2 border rounded active-btn font-bold">Operaciones</button>
+                <button id="btnComercial" class="px-5 py-2 border rounded font-bold">Comercial</button>
+            </div>
+        </header>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="dictionary-grid"></div>
+    </div>
+
+    <script>
+        const termsOperaciones =  [
+            {
+                term: "Caso de negocio",
+                definition: "Justificación documentada que explica por qué vale la pena invertir en un proyecto específico."
+            },
+            {
+                term: "Due diligence",
+                definition: "Investigación exhaustiva y análisis detallado de una empresa antes de una transacción o inversión."
+            },
+            {
+                term: "Benchmarking",
+                definition: "Proceso de comparar el rendimiento de una empresa con las mejores prácticas de la industria."
+            },
+            {
+                term: "Roadmap",
+                definition: "Plan visual que muestra los pasos y cronograma para alcanzar objetivos estratégicos."
+            },
+            {
+                term: "Stakeholder",
+                definition: "Cualquier persona o grupo que tiene interés o se ve afectado por un proyecto o decisión empresarial."
+            },
+            {
+                term: "Quick win",
+                definition: "Resultado positivo que se puede lograr rápidamente con poco esfuerzo para generar momentum."
+            },
+            {
+                term: "Pain point",
+                definition: "Problema específico que experimentan los clientes o la organización y que necesita solución."
+            },
+            {
+                term: "Value proposition",
+                definition: "Declaración clara de los beneficios únicos que ofrece un producto o servicio al cliente."
+            },
+            {
+                term: "Best practices",
+                definition: "Métodos o técnicas reconocidas como las más efectivas para lograr un resultado específico."
+            },
+            {
+                term: "Deliverable",
+                definition: "Producto tangible o resultado específico que debe entregarse al completar un proyecto."
+            },
+            {
+                term: "Kick-off",
+                definition: "Reunión inicial para comenzar oficialmente un proyecto y alinear a todos los participantes."
+            },
+            {
+                term: "Workshop",
+                definition: "Sesión de trabajo colaborativa donde los participantes resuelven problemas o desarrollan ideas."
+            },
+            {
+                term: "Deck (presentación)",
+                definition: "Conjunto de diapositivas utilizadas para presentar información de manera estructurada."
+            },
+            {
+                term: "Slide (diapositiva)",
+                definition: "Página individual dentro de una presentación que contiene información específica."
+            },
+            {
+                term: "Framework",
+                definition: "Estructura conceptual que sirve como guía para abordar problemas complejos de manera sistemática."
+            },
+            {
+                term: "Scope (alcance)",
+                definition: "Límites y extensión de lo que incluye un proyecto, definiendo qué se hará y qué no."
+            },
+            {
+                term: "Out of scope",
+                definition: "Elementos o actividades que están explícitamente excluidos del proyecto actual."
+            },
+            {
+                term: "MECE",
+                definition: "Principio que asegura que las categorías sean mutuamente excluyentes y colectivamente exhaustivas."
+            },
+            {
+                term: "Insights",
+                definition: "Comprensiones profundas y valiosas derivadas del análisis de datos o información."
+            },
+            {
+                term: "Takeaway",
+                definition: "Conclusión principal o mensaje clave que se debe recordar de una reunión o análisis."
+            },
+            {
+                term: "Pipeline",
+                definition: "Flujo de oportunidades de negocio o proyectos en diferentes etapas de desarrollo."
+            },
+            {
+                term: "Milestone",
+                definition: "Punto de control importante que marca el progreso significativo en un proyecto."
+            },
+            {
+                term: "KPI",
+                definition: "Métricas específicas utilizadas para medir el rendimiento hacia objetivos estratégicos."
+            },
+            {
+                term: "ROI",
+                definition: "Medida financiera que evalúa la eficiencia de una inversión comparando beneficios con costos."
+            },
+            {
+                term: "Synergy",
+                definition: "Valor adicional creado cuando dos o más elementos trabajan juntos de manera complementaria."
+            },
+            {
+                term: "Gap analysis",
+                definition: "Evaluación de las diferencias entre el estado actual y el estado deseado de una organización."
+            },
+            {
+                term: "Implementation plan",
+                definition: "Documento detallado que especifica cómo se ejecutarán las recomendaciones o cambios."
+            },
+            {
+                term: "Governance",
+                definition: "Estructura de autoridad y procesos para tomar decisiones y supervisar proyectos."
+            },
+            {
+                term: "Buy-in",
+                definition: "Aceptación y compromiso de los stakeholders con una propuesta o decisión."
+            },
+            {
+                term: "Alignment",
+                definition: "Estado donde todos los participantes comparten la misma comprensión y objetivos."
+            },
+            {
+                term: "Trade-off",
+                definition: "Situación donde se debe sacrificar algo para obtener otra cosa de mayor valor."
+            },
+            {
+                term: "Escalate",
+                definition: "Elevar un problema o decisión a un nivel superior de autoridad para su resolución."
+            },
+            {
+                term: "Touch base",
+                definition: "Comunicarse brevemente para sincronizar información o mantener contacto."
+            },
+            {
+                term: "Deep dive",
+                definition: "Análisis exhaustivo y detallado de un tema específico."
+            },
+            {
+                term: "Actionable",
+                definition: "Información o recomendación que puede implementarse de manera práctica."
+            }
+        ];
+
+        const termsComercial = [
+            { term: "Lead", definition: "Contacto que ha mostrado interés y fue registrado en el CRM." },
+            { term: "Lead Calificado", definition: "Lead que cumple con los criterios mínimos para ser abordado comercialmente." },
+            { term: "CPL (Costo por Lead)", definition: "Inversión realizada para captar un solo lead." },
+            { term: "CAC (Costo de Adquisición de Cliente)", definition: "Valor invertido para convertir un lead en cliente." },
+            { term: "ROI (Return on Investment)", definition: "Rentabilidad generada por campaña o inversión." },
+            { term: "NPS (Net Promoter Score)", definition: "Indicador de satisfacción y recomendación del cliente." },
+            { term: "CRM (Customer Relationship Management)", definition: "Plataforma para gestionar clientes y oportunidades." },
+            { term: "Kick-Off", definition: "Reunión inicial de arranque de proyecto tras cierre comercial." },
+            { term: "Upselling", definition: "Venta de un producto o servicio más avanzado al cliente actual." },
+            { term: "Cross-selling", definition: "Venta de productos o servicios adicionales al cliente actual." },
+            { term: "Problem Solving (PS)", definition: "Enfoque estructurado para identificar, analizar y resolver retos o cuellos de botella dentro del ciclo comercial o de marketing. Suele hacerse en equipos multifuncionales." },
+            { term: "Funnel de Conversión", definition: "Representación del viaje del cliente desde el interés hasta la fidelización." }
+    // Puedes agregar más
+        ];
+
+        let currentDictionary = termsOperaciones;
+
+        function createCard(term, definition, index) {
+            return `
+                <div class="flip-card h-48 cursor-pointer" onclick="flipCard(${index})">
+                    <div class="flip-card-inner h-full">
+                        <div class="flip-card-front">
+                            <div class="text-center">
+                                <h3 class="text-xl font-bold text-gray-800 mb-2">${term}</h3>
+                                <p class="text-sm text-gray-500">Haz clic para ver la definición</p>
+                            </div>
+                        </div>
+                        <div class="flip-card-back">
+                            <div class="text-center">
+                                <h3 class="text-lg font-bold mb-4">${term}</h3>
+                                <p class="text-sm leading-relaxed">${definition}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function flipCard(index) {
+            const card = document.querySelectorAll('.flip-card')[index];
+            card.classList.toggle('flipped');
+        }
+
+        function renderCards(dictionary) {
+            const grid = document.getElementById('dictionary-grid');
+            grid.innerHTML = dictionary.map((item, index) =>
+                createCard(item.term, item.definition, index)
+            ).join('');
+        }
+
+        // Alternar entre diccionario de operaciones y comercial
+        document.addEventListener('DOMContentLoaded', function(){
+            renderCards(currentDictionary);
+
+            document.getElementById('btnOperaciones').addEventListener('click', function(){
+                currentDictionary = termsOperaciones;
+                renderCards(currentDictionary);
+                this.classList.add('active-btn');
+                document.getElementById('btnComercial').classList.remove('active-btn');
+            });
+
+            document.getElementById('btnComercial').addEventListener('click', function(){
+                currentDictionary = termsComercial;
+                renderCards(currentDictionary);
+                this.classList.add('active-btn');
+                document.getElementById('btnOperaciones').classList.remove('active-btn');
+            });
+        });
+    </script>
+</body>
+</html>
